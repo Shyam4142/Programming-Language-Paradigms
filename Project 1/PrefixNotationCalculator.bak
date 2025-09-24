@@ -1,0 +1,23 @@
+#lang racket
+
+(define interactive? 
+  (not (or (member "-b" (current-command-line-arguments)) 
+           (member "--batch" (current-command-line-arguments)))))
+
+(define (prompt)
+  (display "Enter prefix expression: ")
+  (read-line))
+
+(define (tokenize input)
+  (define (helper chars tokens curr)
+    (cond
+      [(empty? chars)
+       (if (empty? curr)
+           (reverse tokens)
+           (reverse (cons curr tokens)))]
+      [(char-whitespace? (first chars))
+       (helper (rest chars) tokens curr)]
+      
+
+
+
